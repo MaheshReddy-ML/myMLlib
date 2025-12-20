@@ -18,6 +18,15 @@ The goal is to make ML concepts **clear, accessible, and customizable** — whil
 - Customizable decision threshold
 - Plot loss convergence
 
+### 🧠 Neural Networks (From Scratch)
+- Fully connected (Dense) layers
+- Manual forward propagation
+- Manual backpropagation (chain rule)
+- ReLU activation function
+- Mean Squared Error (MSE) loss
+- Adam optimizer (momentum, RMS scaling, bias correction)
+- XOR problem implementation
+
 > More algorithms (Decision Trees, KNN, Naive Bayes, etc.) coming soon 🚀
 
 ---
@@ -33,8 +42,7 @@ The goal is to make ML concepts **clear, accessible, and customizable** — whil
 
 ## 📦 Installation
 Clone the repository and start using immediately:
+
 ```bash
 git clone https://github.com/MaheshReddy-ML/myMLlib.git
 cd myMLlib
-## License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

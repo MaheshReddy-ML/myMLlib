@@ -1,48 +1,51 @@
-# 🤖 myMLlib – Machine Learning from Scratch in Python
+# myMLlib
 
-**myMLlib** is a growing collection of machine learning algorithms implemented from scratch in Python.  
-The goal is to make ML concepts **clear, accessible, and customizable** — while keeping the code clean and framework-free.
+**Read and run small machine learning implementations in Python and NumPy.** Start with univariate linear regression, then open the source to follow normalization, gradients, and parameter updates.
 
----
+![myMLlib preview. A simple fitted line predicts approximately 9 when x is 4.](docs/social-preview.png)
 
-## 📌 Currently Includes
+## Run a fit
 
-### 📈 Linear Regression (Gradient Descent)
-- R² Score, MSE metrics
-- Optional feature/target normalization
-- Plot regression fit
+Use Python 3 and install NumPy and Matplotlib in a virtual environment. Matplotlib is imported by the regression modules for their plotting methods.
 
-### 📊 Logistic Regression (Binary Classification)
-- Binary Cross-Entropy (Log Loss)
-- Probability prediction (`predict_proba`)
-- Customizable decision threshold
-- Plot loss convergence
-
-### 🧠 Neural Networks (From Scratch)
-- Fully connected (Dense) layers
-- Manual forward propagation
-- Manual backpropagation (chain rule)
-- ReLU activation function
-- Mean Squared Error (MSE) loss
-- Adam optimizer (momentum, RMS scaling, bias correction)
-- XOR problem implementation
-
-> More algorithms (Decision Trees, KNN, Naive Bayes, etc.) coming soon 🚀
-
----
-
-## 🌟 Features
-- 📝 **Educational** – Learn ML by building it from scratch
-- ⚙️ **Customizable** – Choose learning rate, epochs, normalization options, thresholds
-- 📦 **Lightweight** – Requires only Python, NumPy, Matplotlib
-- 🔍 **Metrics Included** – R² Score, MSE, Log Loss
-- 📊 **Visualizations** – Plot regression lines & loss curves
-
----
-
-## 📦 Installation
-Clone the repository and start using immediately:
-
-```bash
+```sh
 git clone https://github.com/MaheshReddy-ML/myMLlib.git
 cd myMLlib
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install numpy matplotlib
+```
+
+Run from the repository root:
+
+```python
+from MyLinearRegression import MyLinearRegression
+
+x = [0, 1, 2, 3]
+y = [1, 3, 5, 7]
+model = MyLinearRegression(lr=0.1, epochs=500).fit(x, y)
+
+print(f"{model.predict([4])[0]:.2f}")  # 9.00
+```
+
+This example checks an implementation on synthetic values. For classification, inspect [LogisticRegression.py](LogisticRegression.py), which includes binary cross-entropy, sigmoid probabilities, thresholding and loss plotting.
+
+## Implementation
+
+```mermaid
+flowchart LR
+    X[Inputs and targets] --> N[Optional scaling]
+    N --> F[Prediction and loss]
+    F --> G[Gradient update]
+    G --> F
+    G --> P[Predict on new inputs]
+```
+
+| File | What to inspect |
+| --- | --- |
+| [MyLinearRegression.py](MyLinearRegression.py) | Gradient descent, R², mean squared error, and fitted-line plots |
+| [LogisticRegression.py](LogisticRegression.py) | Binary classification, probabilities, and loss plots |
+| [core](core/) and [model](model/) | Dense layers, ReLU, mean squared error, Adam, and sequential composition |
+| [examples/xor.py](examples/xor.py) | Historical XOR walkthrough with imports that use the former package layout |
+
+For a first contribution, compare a gradient against a hand-calculated update on a tiny example. Licensed under [MIT](LICENSE).
